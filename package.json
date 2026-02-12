@@ -1,0 +1,12 @@
+{
+  "type": "module",
+  "dependencies": {
+    "snarkjs": "^0.7.6"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.5",
+    "dotenv": "^17.2.4",
+    "ethers": "^6.16.0",
+    "hardhat": "^2.22.17"
+  }
+}

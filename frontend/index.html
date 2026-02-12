@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlockX ZK-KYC</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="snarkjs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.5/ethers.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔐 BlockX ZK-KYC</h1>
+        <p class="subtitle">Privacy-First Identity Verification</p>
+        <button id="fixConnectionBtn" class="btn-secondary"
+            style="margin-bottom: 20px; background-color: #f59e0b; color: white;">⚠️ Fix Connection (Click if
+            Error)</button>
+
+        <!-- Use tabs or sections -->
+        <div class="card" id="step1">
+            <h2>1. Register Identity</h2>
+            <p>Mock setup: In reality, this would be a government issuer.</p>
+            <form id="registerForm">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="number" id="age" placeholder="Age" min="18" required>
+                <input type="text" id="nationality" placeholder="Nationality (e.g. IN, US)" required>
+                <button type="submit" class="btn-primary">Register & Get Secret</button>
+            </form>
+            <div id="registerResult" class="hidden result-box">
+                <p>✅ <strong>Identity Registered!</strong></p>
+                <p>Save these (locally stored):</p>
+                <div class="code-box">
+                    <p>Secret: <span id="userSecret"></span></p>
+                    <p>Identity Hash: <span id="userIdHash"></span></p>
+                </div>
+                <button id="moveToProve" class="btn-secondary">Proceed to Proof</button>
+            </div>
+        </div>
+
+        <div class="card hidden" id="step2">
+            <h2>2. Generate ZK Proof</h2>
+            <p>Prove you are verified <strong>without revealing</strong> your name/age.</p>
+            <form id="proofForm">
+                <input type="text" id="inputSecret" placeholder="Paste Secret here" required>
+                <input type="text" id="inputIdentityHash" placeholder="Paste Identity Hash here" required>
+                <button type="submit" class="btn-primary">Generate Proof & Verify</button>
+            </form>
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Generating Zero-Knowledge Proof... (This happens in your browser)</p>
+            </div>
+            <div id="verificationResult" class="hidden result-box">
+                <h3 id="verifyTitle">Verified!</h3>
+                <p id="verifyMessage"></p>
+                <pre id="proofDetails"></pre>
+                <button id="moveToService" class="btn-secondary" style="margin-top: 10px;">Go to Service Provider
+                    Demo</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Service Provider Demo -->
+        <div class="card hidden" id="step3">
+            <h2>3. Service Provider Demo</h2>
+            <p>Simulate a Bank or App checking your status <strong>on-chain</strong>.</p>
+            <p class="subtitle">They only see if you are "Verified" or "Not Verified".</p>
+
+            <div class="service-box">
+                <h3>🏦 CryptoBank</h3>
+                <p>Requirement: Must be KYC Verified</p>
+                <button id="checkStatusBtn" class="btn-primary">Check My Status</button>
+                <div id="serviceResult" class="hidden result-box" style="margin-top: 15px;">
+                    <h3 id="serviceStatusTitle"></h3>
+                    <p id="serviceStatusMessage"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
