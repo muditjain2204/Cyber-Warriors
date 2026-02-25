@@ -22,7 +22,7 @@ app.use("/api/verify", require("./routes/verify"));
 
 // --- Health check ---
 app.get("/api/health", (req, res) => {
-    res.json({ status: "ok", service: "ZK-KYC Backend", timestamp: new Date().toISOString() });
+    res.json({ status: "ok", service: "Cyber Warriors Backend", timestamp: new Date().toISOString() });
 });
 
 // --- Start server ---
@@ -38,7 +38,7 @@ async function start() {
         // Start Express only if not in Vercel (Vercel handles it via export)
         if (require.main === module) {
             app.listen(PORT, () => {
-                console.log(`\n🚀 ZK-KYC Backend running on http://localhost:${PORT}`);
+                console.log(`\n🚀 Cyber Warriors Backend running on http://localhost:${PORT}`);
                 console.log(`   📋 API:      http://localhost:${PORT}/api/health`);
                 console.log(`   🌐 Frontend: http://localhost:${PORT}\n`);
             });

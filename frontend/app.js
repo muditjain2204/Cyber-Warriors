@@ -4,7 +4,7 @@ const loading = document.getElementById('loading');
 const step2 = document.getElementById('step2');
 
 // --- Configuration ---
-const KYC_REGISTRY_ADDRESS = "0x09670fdff8bDc2C3196AEf581AD6Afa7F525663A"; // Amoy Testnet (Run 2)
+const KYC_REGISTRY_ADDRESS = "0x04519BD6243D64F57476505Ef965F55C5Ea09587"; // Amoy Testnet (Cyber Warriors)
 // Check if /abi/KYCRegistry.json is served correctly. 
 // If not, we might need to hardcode ABI or ensure backend serves it.
 const ABI_URL = "/abi/KYCRegistry.json";

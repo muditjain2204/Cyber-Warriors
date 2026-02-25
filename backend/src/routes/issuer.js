@@ -39,6 +39,19 @@ router.post("/register", async (req, res) => {
         // Truncate to 31 bytes to fit in BN128 field
         const identityHash = BigInt("0x" + identityDigest.slice(0, 62));
 
+        // --- Check if identity is already registered ---
+        const existingCommitment = await Commitment.findOne({
+            identityDigest: identityDigest,
+            isRevoked: false,
+        });
+
+        if (existingCommitment) {
+            console.log(`⚠️ Duplicate registration attempt for "${name}"`);
+            return res.status(409).json({
+                error: "You are already verified! This identity has already been registered.",
+            });
+        }
+
         // --- Compute Poseidon commitment ---
         const commitmentHash = poseidonHash([secret, identityHash]);
 
@@ -48,6 +61,7 @@ router.post("/register", async (req, res) => {
             commitmentHash: commitmentHash,
             userId: userId,
             name: name, // stored for demo/admin purposes only
+            identityDigest: identityDigest,
         });
 
         await commitment.save();

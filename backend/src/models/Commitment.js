@@ -15,6 +15,10 @@ const commitmentSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    identityDigest: {
+        type: String,
+        index: true,
+    },
     isRevoked: {
         type: Boolean,
         default: false,

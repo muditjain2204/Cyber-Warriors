@@ -1,6 +1,6 @@
 {
-  "kycRegistry": "0x09670fdff8bDc2C3196AEf581AD6Afa7F525663A",
-  "verifier": "0x813237288E1C80B00b1fE6c28F82156fE21f30c1",
+  "kycRegistry": "0x04519BD6243D64F57476505Ef965F55C5Ea09587",
+  "verifier": "0x0ed08bfbb8930cdbF30c9199055E16A881c5c9C0",
   "network": "amoy",
   "chainId": 80002
 }

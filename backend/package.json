@@ -1,7 +1,7 @@
 {
-  "name": "zkkyc-backend",
+  "name": "cyber-warriors-backend",
   "version": "1.0.0",
-  "description": "ZK-KYC Privacy-First Identity Verification — Backend",
+  "description": "Cyber Warriors — Privacy-First Identity Verification Backend",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",

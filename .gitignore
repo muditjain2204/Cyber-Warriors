@@ -8,9 +8,6 @@ node_modules
 coverage
 .nyc_output
 
-# Production
-build
-
 # Misc
 .DS_Store
 .env
@@ -26,7 +23,7 @@ yarn-error.log*
 
 # Hardhat
 cache
-artifacts
+src/artifacts
 
 # Vercel
 .vercel
